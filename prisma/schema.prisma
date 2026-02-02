@@ -1,0 +1,26 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+
+
+}
+
+model FailureLog {
+  id          String   @id @default(uuid())
+  message     String
+  source      String
+  severity    String
+  service     String
+  commitHash  String?
+  timestamp   DateTime @default(now())
+
+  embedding   Unsupported("vector(768)")?
+
+  @@index([source])
+  @@index([severity])
+  @@index([service])
+  @@index([timestamp])
+}
